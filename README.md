@@ -71,7 +71,7 @@ Open the `index.html` file directly in your browser or use the **Live Server** e
 ## 📂 Project Structure
 
 ```bash
-car-rental-website/
+html-car-rental/
 │
 ├── images/
 ├── css/
