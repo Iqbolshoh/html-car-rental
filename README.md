@@ -53,13 +53,13 @@ The purpose of this project is to provide a professional car rental platform whe
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/iqbolshoh/car-rental-website.git
+git clone https://github.com/iqbolshoh/html-car-rental.git
 ```
 
 ### 2. Navigate to the Project Folder
 
 ```bash
-cd car-rental-website
+cd html-car-rental
 ```
 
 ### 3. Run the Project
