@@ -1,200 +1,142 @@
-# 🚗 Car Rental Website
+# 🚗 DriveNow · Car Rental
 
-A modern and responsive car rental website designed to help users explore, compare, and book vehicles with ease. Built with clean design principles, smooth user experience, and optimized performance across all devices.
+A one-page **car rental landing site**. 🏁 DriveNow greets visitors with a full-screen photo slideshow, shows the popular cars with their daily price, explains why to choose the company, lists its services and client reviews, and ends with a contact block and a footer.
 
----
+Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla JavaScript. No build step and nothing to install. ⚡
 
-## 🖼️ Preview
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
+</p>
 
-### 🏠 Hero Section
+## 📚 Table of Contents
 
-![Hero Section](./images/preview.png)
-
-### 🚘 Featured Cars
-
-![Cars Section](./images/preview-2.png)
-
----
-
-## 🎯 Purpose
-
-The purpose of this project is to provide a professional car rental platform where users can easily discover available vehicles, compare options, and enjoy a seamless browsing experience. The website focuses on modern design, accessibility, and responsiveness across all screen sizes.
-
----
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🧭 Page Sections](#-page-sections)
+- [🚀 Getting Started](#-getting-started)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
 ## ✨ Features
 
-* 🚗 Modern Car Rental Landing Page
-* 📱 Fully Responsive Design
-* ⚡ Fast Loading Performance
-* 🎨 Clean and Attractive UI
-* 🔍 Vehicle Showcase Section
-* 📞 Contact Section
-* 🌐 Cross-Browser Compatibility
-* ✨ Smooth Animations & Effects
+- 🎞 **Hero slideshow:** four car photos cross-fade every 5 seconds, with ❮ ❯ arrows and clickable dots.
+- 🚘 **Popular cars:** BMW 3 Series, Audi Q5 and Mercedes C-Class cards with seats, bags, transmission and price per day; cards lift on hover.
+- 🛡 **Why choose us:** fully insured, no hidden fees, premium fleet.
+- 🧰 **Services:** wide range, 24/7 support, easy booking, free delivery.
+- 💬 **Client reviews** with star ratings and avatars.
+- 📞 **Contact block** with phone, email, address and a message form.
+- 📌 **Sticky blurred header** with smooth scrolling to each section.
+- 📱 **Mobile menu:** a burger button opens the menu and closes it after a link is tapped.
 
----
+## 📸 Screenshots
 
-## 🛠️ Technologies Used
+### 🏠 Hero slideshow
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge\&logo=tailwind-css\&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
+| First slide | After a click on the ❯ arrow |
+| :---: | :---: |
+| ![Hero, first slide](./screenshots/hero.webp) | ![Hero, second slide](./screenshots/hero-slide-2.webp) |
 
-* Responsive Design Principles
-* Mobile First Approach
-* Modern UI/UX Design
+### 🚘 Popular cars
 
----
+| Cards | Mouse over the first card |
+| :---: | :---: |
+| ![Popular cars](./screenshots/cars.webp) | ![Card hover](./screenshots/cars-hover.webp) |
 
-## ⚙️ Quick Start & Installation
+### 🛡 About and services
 
-### 1. Clone the Repository
+![Why choose DriveNow](./screenshots/about.webp)
+
+![Our services](./screenshots/services.webp)
+
+### 💬 Reviews, contact and footer
+
+![What clients say](./screenshots/testimonials.webp)
+
+![Contact us](./screenshots/contact.webp)
+
+![Footer](./screenshots/footer.webp)
+
+### 📱 Mobile (390 px)
+
+| Hero | Menu open | Cars | Contact |
+| :---: | :---: | :---: | :---: |
+| ![Mobile hero](./screenshots/mobile-hero.webp) | ![Mobile menu](./screenshots/mobile-menu.webp) | ![Mobile cars](./screenshots/mobile-cars.webp) | ![Mobile contact](./screenshots/mobile-contact.webp) |
+
+## 🧭 Page Sections
+
+| Anchor | Section |
+| --- | --- |
+| `#home` | 🎞 Hero slideshow with two call-to-action buttons |
+| `#cars` | 🚘 Popular cars |
+| `#about` | 🛡 Why choose DriveNow |
+| `#services` | 🧰 Our services |
+| – | 💬 What clients say |
+| `#contact` | 📞 Contact details and message form |
+
+## 🚀 Getting Started
 
 ```bash
-git clone https://github.com/iqbolshoh/html-car-rental.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
+git clone https://github.com/Iqbolshoh/html-car-rental.git
 cd html-car-rental
+python3 -m http.server 8000
 ```
 
-### 3. Run the Project
+Then open <http://localhost:8000>. You can also open `index.html` directly in a browser. 🌐 An internet connection is needed: Tailwind CSS, Remix Icon and all photos load from CDNs.
 
-Open the `index.html` file directly in your browser or use the **Live Server** extension in VS Code for a better development experience.
+## 🗂 Structure
 
----
-
-## 📂 Project Structure
-
-```bash
+```text
 html-car-rental/
-│
-├── images/
-├── css/
-├── js/
-├── index.html
-└── README.md
+├── index.html      # 🏠 The whole site: markup, Tailwind classes, custom CSS and JS
+├── assets/         # 📁 styles.css and script.js (empty placeholders)
+└── screenshots/    # 📸 Images used in this README
 ```
 
----
+## 🛠 Tech Stack
 
-## 📱 Responsive Design
-
-Optimized for:
-
-* 💻 Desktop
-* 📱 Mobile
-* 📟 Tablet
-
----
-
-## 🚀 Future Improvements
-
-* Car Booking System
-* User Authentication
-* Advanced Search & Filters
-* Online Payment Integration
-* Admin Dashboard
-* Customer Reviews & Ratings
-
----
-
-## 👨‍💻 Author
-
-**Iqbolshoh Ilhomjonov**
-
-🚀 Full-Stack Developer
-
-🌍 Uzbekistan, Samarqand
-
-🌐 https://iqbolshoh.uz/
-
-💼 Freelancer & Web Developer
-
-📈 4+ Years of Experience Building Modern Websites
-
----
-
-## ⭐ Support
-
-If you like this project, don't forget to leave a star ⭐ on GitHub. Your support helps motivate the development of more open-source projects.
-
-Thank you for visiting this repository!
-
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
+- 🧱 **HTML5** for the single page
+- 🎨 **Tailwind CSS** from the Play CDN plus a small `<style>` block
+- ⚙️ **Vanilla JavaScript** for the slideshow and the mobile menu
+- 🔣 **Remix Icon** for the icons
+- 🖼 Photos from **Unsplash**, **Pexels** and **randomuser.me**
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Ideas and pull requests are welcome. 💡 Some directions:
+
+- 📅 A real booking form with pick-up and return dates
+- 🔎 A full fleet page with filters by class and price
+- 🌐 A language switcher (Uzbek / Russian / English)
+- 🏗 A Tailwind build instead of the Play CDN
+
+Fork the repo, create a branch, commit your change and open a pull request.
+
+## 📄 License
+
+Released under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business and creative ideas. Let's connect!
 
 <div align="center">
   <table>
     <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
+      <td><a href="https://iqbolshoh.uz" target="_blank"><img src="https://img.icons8.com/color/48/domain.png" height="40" width="40" alt="Website" title="Website" /></a></td>
+      <td><a href="mailto:iilhomjonov777@gmail.com" target="_blank"><img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg" height="40" width="40" alt="Email" title="Email" /></a></td>
+      <td><a href="https://github.com/iqbolshoh" target="_blank"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" height="40" width="40" alt="GitHub" title="GitHub" /></a></td>
+      <td><a href="https://linkedin.com/in/iqbolshoh" target="_blank"><img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg" height="40" width="40" alt="LinkedIn" title="LinkedIn" /></a></td>
+      <td><a href="https://t.me/+998997799333" target="_blank"><img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg" height="40" width="40" alt="Telegram" title="Telegram" /></a></td>
+      <td><a href="https://wa.me/998997799333" target="_blank"><img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg" height="40" width="40" alt="WhatsApp" title="WhatsApp" /></a></td>
+      <td><a href="https://instagram.com/iqbolshoh.dev" target="_blank"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" height="40" width="40" alt="Instagram" title="Instagram" /></a></td>
+      <td><a href="https://x.com/iqbolshoh_dev" target="_blank"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" height="40" width="40" alt="X" title="X (Twitter)" /></a></td>
+      <td><a href="https://www.youtube.com/@iqbolshoh_dev" target="_blank"><img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg" height="40" width="40" alt="YouTube" title="YouTube" /></a></td>
     </tr>
   </table>
 </div>
