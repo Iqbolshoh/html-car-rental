@@ -1,6 +1,6 @@
 # 🚗 DriveNow · Car Rental
 
-A one-page **car rental landing site**. 🏁 DriveNow greets visitors with a full-screen photo slideshow, shows the popular cars with their daily price, explains why to choose the company, lists its services and client reviews, and ends with a contact block and a footer.
+A one-page **car rental landing site**. 🏁 DriveNow greets visitors with a full-screen photo slideshow, shows the popular cars with their daily price in so'm (UZS), explains why to choose the company, lists its services and client reviews, and ends with a contact block and a footer.
 
 Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla JavaScript. No build step and nothing to install. ⚡
 
@@ -15,6 +15,7 @@ Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla Jav
 
 - [✨ Features](#-features)
 - [📸 Screenshots](#-screenshots)
+- [💰 Prices](#-prices)
 - [🧭 Page Sections](#-page-sections)
 - [🚀 Getting Started](#-getting-started)
 - [🗂 Structure](#-structure)
@@ -25,12 +26,14 @@ Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla Jav
 
 ## ✨ Features
 
-- 🎞 **Hero slideshow:** four car photos cross-fade every 5 seconds, with ❮ ❯ arrows and clickable dots.
-- 🚘 **Popular cars:** BMW 3 Series, Audi Q5 and Mercedes C-Class cards with seats, bags, transmission and price per day; cards lift on hover.
+- 🎞 **Hero slideshow:** four car photos cross-fade every 5 seconds, with ❮ ❯ arrows and clickable dots (phones get the dots only, so the arrows never cover the text).
+- 🚘 **Popular cars:** BMW 3 Series, Audi Q5 and Mercedes C-Class cards with seats, bags, transmission and the price per day in so'm; cards lift on hover.
+- 🔑 **Rent Now** jumps to the contact form and fills the message with the chosen car.
 - 🛡 **Why choose us:** fully insured, no hidden fees, premium fleet.
 - 🧰 **Services:** wide range, 24/7 support, easy booking, free delivery.
 - 💬 **Client reviews** with star ratings and avatars.
-- 📞 **Contact block** with phone, email, address and a message form.
+- 📞 **Contact block** with a clickable phone and email, the Tashkent address and a message form.
+- ✅ **Form checks:** name, email and message are validated in the browser, with a red error or a green thank-you message (demo only, nothing is sent).
 - 📌 **Sticky blurred header** with smooth scrolling to each section.
 - 📱 **Mobile menu:** a burger button opens the menu and closes it after a link is tapped.
 
@@ -54,11 +57,17 @@ Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla Jav
 
 ![Our services](./screenshots/services.webp)
 
-### 💬 Reviews, contact and footer
+### 💬 Reviews
 
 ![What clients say](./screenshots/testimonials.webp)
 
-![Contact us](./screenshots/contact.webp)
+### 📞 Contact form
+
+| Empty form | Sent empty: error | Filled in and sent: thank-you |
+| :---: | :---: | :---: |
+| ![Contact us](./screenshots/contact.webp) | ![Form error](./screenshots/contact-error.webp) | ![Form success](./screenshots/contact-success.webp) |
+
+### 🦶 Footer
 
 ![Footer](./screenshots/footer.webp)
 
@@ -67,6 +76,16 @@ Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla Jav
 | Hero | Menu open | Cars | Contact |
 | :---: | :---: | :---: | :---: |
 | ![Mobile hero](./screenshots/mobile-hero.webp) | ![Mobile menu](./screenshots/mobile-menu.webp) | ![Mobile cars](./screenshots/mobile-cars.webp) | ![Mobile contact](./screenshots/mobile-contact.webp) |
+
+## 💰 Prices
+
+Daily prices are shown in Uzbek so'm (UZS). They were converted from the old dollar prices at 12 800 so'm per dollar and rounded to the nearest 10 000:
+
+| Car | Seats | Bags | Price per day |
+| --- | :---: | :---: | ---: |
+| 🚙 BMW 3 Series | 5 | 2 | 1 090 000 UZS |
+| 🚙 Audi Q5 | 5 | 3 | 1 220 000 UZS |
+| 🚙 Mercedes C-Class | 4 | 2 | 1 270 000 UZS |
 
 ## 🧭 Page Sections
 
@@ -87,14 +106,13 @@ cd html-car-rental
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. You can also open `index.html` directly in a browser. 🌐 An internet connection is needed: Tailwind CSS, Remix Icon and all photos load from CDNs.
+Then open <http://localhost:8000>. You can also open `index.html` directly in a browser. 🌐 An internet connection is needed: Tailwind CSS, Remix Icon, the Inter font and all photos load from CDNs.
 
 ## 🗂 Structure
 
 ```text
 html-car-rental/
 ├── index.html      # 🏠 The whole site: markup, Tailwind classes, custom CSS and JS
-├── assets/         # 📁 styles.css and script.js (empty placeholders)
 └── screenshots/    # 📸 Images used in this README
 ```
 
@@ -102,8 +120,8 @@ html-car-rental/
 
 - 🧱 **HTML5** for the single page
 - 🎨 **Tailwind CSS** from the Play CDN plus a small `<style>` block
-- ⚙️ **Vanilla JavaScript** for the slideshow and the mobile menu
-- 🔣 **Remix Icon** for the icons
+- ⚙️ **Vanilla JavaScript** for the slideshow, the mobile menu and the contact form checks
+- 🔣 **Remix Icon** for the icons and the **Inter** font from Google Fonts
 - 🖼 Photos from **Unsplash**, **Pexels** and **randomuser.me**
 
 ## 🤝 Contributing
