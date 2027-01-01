@@ -3,10 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DriveNow | Premium Car Rental</title>
     <!-- Favicon -->
-    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Remix Icons -->
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
     <!-- Tailwind via CDN + custom layer -->
@@ -15,6 +19,11 @@
         /* Custom smooth scroll & base feel */
         html {
             scroll-behavior: smooth;
+        }
+
+        /* Keep section titles visible below the sticky header after an anchor jump */
+        section[id] {
+            scroll-margin-top: 4rem;
         }
 
         body {
@@ -63,7 +72,7 @@
     <!-- ================= HEADER ================= -->
     <header class="header sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
         <nav class="nav container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-            <a href="#" class="logo text-3xl font-extrabold tracking-tight">
+            <a href="#home" class="logo text-3xl font-extrabold tracking-tight">
                 <span class="logo-gradient">Drive</span><span class="text-gray-800">Now</span>
             </a>
 
@@ -77,12 +86,12 @@
             </ul>
 
             <div class="flex items-center gap-3">
-                <a href="#"
+                <a href="#contact"
                     class="btn hidden sm:inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-md shadow-blue-200 transition-all duration-300 transform hover:-translate-y-0.5">
                     Book Now
                 </a>
                 <!-- Mobile menu icon (simple toggle placeholder, functional via JS if needed) -->
-                <button id="mobile-menu-toggle" class="md:hidden text-2xl text-gray-700 focus:outline-none">
+                <button id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-2xl text-gray-700 focus:outline-none">
                     <i class="ri-menu-line"></i>
                 </button>
             </div>
@@ -95,7 +104,7 @@
                 <li><a href="#about" class="block py-1 hover:text-blue-600">About</a></li>
                 <li><a href="#services" class="block py-1 hover:text-blue-600">Services</a></li>
                 <li><a href="#contact" class="block py-1 hover:text-blue-600">Contact</a></li>
-                <li><a href="#"
+                <li><a href="#contact"
                         class="block py-2 text-center bg-blue-600 text-white rounded-full mt-2 font-semibold">Book
                         Now</a></li>
             </ul>
@@ -171,6 +180,13 @@
         color: #000;
     }
     
+    /* On phones the arrows cover the hero text: keep only the dots there */
+    @media (max-width: 639px) {
+        .slide-btn {
+            display: none;
+        }
+    }
+
     .prev-btn {
         left: 20px;
     }
@@ -190,6 +206,8 @@
     }
     
     .dot {
+        border: 0;
+        padding: 0;
         width: 12px;
         height: 12px;
         border-radius: 50%;
@@ -207,10 +225,10 @@
 
 <section id="home" class="hero-slideshow">
     <!-- Slides -->
-    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1600');"></div>
-    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1600');"></div>
-    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1550355291-bbee04a92027?w=1600');"></div>
-    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1600');"></div>
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1600&q=80&auto=format&fit=crop');"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1600&q=80&auto=format&fit=crop');"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1550355291-bbee04a92027?w=1600&q=80&auto=format&fit=crop');"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1600&q=80&auto=format&fit=crop');"></div>
     
     <div class="hero-content container mx-auto max-w-4xl text-center px-4 py-24 text-white">
         <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight drop-shadow-lg mb-6">
@@ -230,15 +248,15 @@
     </div>
     
     <!-- Navigation Buttons -->
-    <button class="slide-btn prev-btn" onclick="changeSlide(-1)">❮</button>
-    <button class="slide-btn next-btn" onclick="changeSlide(1)">❯</button>
+    <button type="button" class="slide-btn prev-btn" aria-label="Previous slide" onclick="changeSlide(-1)">❮</button>
+    <button type="button" class="slide-btn next-btn" aria-label="Next slide" onclick="changeSlide(1)">❯</button>
     
     <!-- Dots -->
     <div class="dots">
-        <div class="dot active" onclick="currentSlide(0)"></div>
-        <div class="dot" onclick="currentSlide(1)"></div>
-        <div class="dot" onclick="currentSlide(2)"></div>
-        <div class="dot" onclick="currentSlide(3)"></div>
+        <button type="button" class="dot active" aria-label="Slide 1" onclick="currentSlide(0)"></button>
+        <button type="button" class="dot" aria-label="Slide 2" onclick="currentSlide(1)"></button>
+        <button type="button" class="dot" aria-label="Slide 3" onclick="currentSlide(2)"></button>
+        <button type="button" class="dot" aria-label="Slide 4" onclick="currentSlide(3)"></button>
     </div>
     
     <!-- Scroll indicator -->
@@ -306,17 +324,17 @@
                         <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=600"
                             alt="BMW 3 Series" class="w-full h-56 object-cover">
                         <div class="p-6">
-                            <div class="flex justify-between items-start mb-3">
+                            <div class="flex flex-col gap-1 mb-3">
                                 <h3 class="text-xl font-bold text-gray-900">BMW 3 Series</h3>
-                                <span class="text-blue-600 font-bold text-lg">$85<span
+                                <span class="text-blue-600 font-bold text-lg whitespace-nowrap">1 090 000 UZS<span
                                         class="text-sm font-normal text-gray-500">/day</span></span>
                             </div>
                             <div class="flex items-center gap-4 text-sm text-gray-500 mb-5">
                                 <span><i class="ri-group-line mr-1"></i> 5 Seats</span>
                                 <span><i class="ri-suitcase-line mr-1"></i> 2 Bags</span>
-                                <span><i class="ri-gas-station-line mr-1"></i> Auto</span>
+                                <span><i class="ri-steering-2-line mr-1"></i> Auto</span>
                             </div>
-                            <a href="#"
+                            <a href="#contact" data-car
                                 class="block w-full text-center bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl font-medium transition text-sm">
                                 Rent Now
                             </a>
@@ -328,17 +346,17 @@
                         <img src="https://images.pexels.com/photos/244206/pexels-photo-244206.jpeg?auto=compress&cs=tinysrgb&w=600"
                             alt="Audi Q5" class="w-full h-56 object-cover">
                         <div class="p-6">
-                            <div class="flex justify-between items-start mb-3">
+                            <div class="flex flex-col gap-1 mb-3">
                                 <h3 class="text-xl font-bold text-gray-900">Audi Q5</h3>
-                                <span class="text-blue-600 font-bold text-lg">$95<span
+                                <span class="text-blue-600 font-bold text-lg whitespace-nowrap">1 220 000 UZS<span
                                         class="text-sm font-normal text-gray-500">/day</span></span>
                             </div>
                             <div class="flex items-center gap-4 text-sm text-gray-500 mb-5">
                                 <span><i class="ri-group-line mr-1"></i> 5 Seats</span>
                                 <span><i class="ri-suitcase-line mr-1"></i> 3 Bags</span>
-                                <span><i class="ri-gas-station-line mr-1"></i> Auto</span>
+                                <span><i class="ri-steering-2-line mr-1"></i> Auto</span>
                             </div>
-                            <a href="#"
+                            <a href="#contact" data-car
                                 class="block w-full text-center bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl font-medium transition text-sm">
                                 Rent Now
                             </a>
@@ -350,17 +368,17 @@
                         <img src="https://images.pexels.com/photos/112460/pexels-photo-112460.jpeg?auto=compress&cs=tinysrgb&w=600"
                             alt="Mercedes C-Class" class="w-full h-56 object-cover">
                         <div class="p-6">
-                            <div class="flex justify-between items-start mb-3">
+                            <div class="flex flex-col gap-1 mb-3">
                                 <h3 class="text-xl font-bold text-gray-900">Mercedes C-Class</h3>
-                                <span class="text-blue-600 font-bold text-lg">$99<span
+                                <span class="text-blue-600 font-bold text-lg whitespace-nowrap">1 270 000 UZS<span
                                         class="text-sm font-normal text-gray-500">/day</span></span>
                             </div>
                             <div class="flex items-center gap-4 text-sm text-gray-500 mb-5">
                                 <span><i class="ri-group-line mr-1"></i> 4 Seats</span>
                                 <span><i class="ri-suitcase-line mr-1"></i> 2 Bags</span>
-                                <span><i class="ri-gas-station-line mr-1"></i> Auto</span>
+                                <span><i class="ri-steering-2-line mr-1"></i> Auto</span>
                             </div>
-                            <a href="#"
+                            <a href="#contact" data-car
                                 class="block w-full text-center bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl font-medium transition text-sm">
                                 Rent Now
                             </a>
@@ -368,9 +386,9 @@
                     </div>
                 </div>
                 <div class="text-center mt-10">
-                    <a href="#"
+                    <a href="#contact"
                         class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:underline text-lg">
-                        View all cars <i class="ri-arrow-right-line"></i>
+                        Ask about all cars <i class="ri-arrow-right-line"></i>
                     </a>
                 </div>
             </div>
@@ -415,7 +433,7 @@
                                 </div>
                             </div>
                         </div>
-                        <a href="#"
+                        <a href="#services"
                             class="mt-8 inline-block bg-blue-600 hover:bg-blue-700 text-white px-7 py-3 rounded-full font-semibold shadow-lg transition">
                             Learn More
                         </a>
@@ -547,7 +565,7 @@
                                         class="ri-phone-line text-xl"></i></div>
                                 <div>
                                     <p class="text-sm text-gray-500">Call us</p>
-                                    <p class="font-semibold text-gray-900">+1 (555) 234-5678</p>
+                                    <a href="tel:+998901234567" class="font-semibold text-gray-900 hover:text-blue-600">+998 90 123 45 67</a>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4">
@@ -555,7 +573,7 @@
                                         class="ri-mail-line text-xl"></i></div>
                                 <div>
                                     <p class="text-sm text-gray-500">Email</p>
-                                    <p class="font-semibold text-gray-900">hello@drivenow.com</p>
+                                    <a href="mailto:info@drivenow.uz" class="font-semibold text-gray-900 hover:text-blue-600">info@drivenow.uz</a>
                                 </div>
                             </div>
                             <div class="flex items-center gap-4">
@@ -563,20 +581,21 @@
                                         class="ri-map-pin-2-line text-xl"></i></div>
                                 <div>
                                     <p class="text-sm text-gray-500">Location</p>
-                                    <p class="font-semibold text-gray-900">451 Rental Street, NY</p>
+                                    <p class="font-semibold text-gray-900">15 Amir Temur St, Tashkent</p>
                                 </div>
                             </div>
                         </div>
-                        <form class="space-y-4">
-                            <input type="text" placeholder="Your Name"
+                        <form id="contact-form" class="space-y-4" novalidate>
+                            <input type="text" name="name" placeholder="Your Name" required minlength="2" autocomplete="name"
                                 class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <input type="email" placeholder="Email Address"
+                            <input type="email" name="email" placeholder="Email Address" required autocomplete="email"
                                 class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <textarea rows="4" placeholder="Your Message"
+                            <textarea rows="4" name="message" placeholder="Your Message" required minlength="10"
                                 class="w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                             <button type="submit"
                                 class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition shadow-md">Send
                                 Message</button>
+                            <p id="form-status" class="hidden text-sm font-medium rounded-xl px-4 py-3" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                 </div>
@@ -664,16 +683,56 @@
                 }
             });
         }
+        // Keep aria-expanded in sync with the menu
+        toggleBtn?.addEventListener('click', () => {
+            toggleBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
+        });
         // Close mobile menu on link click
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
+                toggleBtn?.setAttribute('aria-expanded', 'false');
                 const icon = toggleBtn?.querySelector('i');
                 if (icon && icon.classList.contains('ri-close-line')) {
                     icon.classList.remove('ri-close-line');
                     icon.classList.add('ri-menu-line');
                 }
             });
+        });
+
+        // "Rent Now" fills the contact message with the chosen car
+        const form = document.getElementById('contact-form');
+        const status = document.getElementById('form-status');
+        document.querySelectorAll('[data-car]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const car = btn.closest('.car-card')?.querySelector('h3')?.textContent.trim();
+                if (car && form) form.elements.message.value = `I would like to rent the ${car}.`;
+            });
+        });
+
+        // Contact form: check the fields and show the result (no backend in this demo)
+        const showStatus = (text, ok) => {
+            status.textContent = text;
+            status.className = 'text-sm font-medium rounded-xl px-4 py-3 ' +
+                (ok ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200');
+        };
+        form?.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const fields = [...form.elements].filter(el => el.name);
+            fields.forEach(el => el.classList.toggle('border-red-400', !el.checkValidity()));
+            const invalid = fields.find(el => !el.checkValidity());
+            if (invalid) {
+                const messages = {
+                    name: 'Please enter your name (at least 2 characters).',
+                    email: 'Please enter a valid email address.',
+                    message: 'Please write a message of at least 10 characters.',
+                };
+                showStatus(messages[invalid.name], false);
+                invalid.focus();
+                return;
+            }
+            showStatus(`Thank you, ${form.elements.name.value.trim()}! We will contact you soon.`, true);
+            form.reset();
         });
     </script>
 </body>
