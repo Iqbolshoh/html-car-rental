@@ -1,6 +1,6 @@
 # 🚗 DriveNow · Car Rental
 
-A one-page **car rental landing site**. 🏁 DriveNow greets visitors with a full-screen photo slideshow, shows the popular cars with their daily price in so'm (UZS), explains why to choose the company, lists its services and client reviews, and ends with a contact block and a footer.
+A one-page **car rental landing site**. 🏁 DriveNow greets visitors with a full-screen photo slideshow, shows the popular cars with their daily price in söm (UZS), explains why to choose the company, lists its services and client reviews, and ends with a contact block and a footer.
 
 Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla JavaScript. No build step and nothing to install. ⚡
 
@@ -27,7 +27,7 @@ Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla Jav
 ## ✨ Features
 
 - 🎞 **Hero slideshow:** four car photos cross-fade every 5 seconds, with ❮ ❯ arrows and clickable dots (phones get the dots only, so the arrows never cover the text).
-- 🚘 **Popular cars:** BMW 3 Series, Audi Q5 and Mercedes C-Class cards with seats, bags, transmission and the price per day in so'm; cards lift on hover.
+- 🚘 **Popular cars:** BMW 3 Series, Audi Q5 and Mercedes C-Class cards with seats, bags, transmission and the price per day in söm; cards lift on hover.
 - 🔑 **Rent Now** jumps to the contact form and fills the message with the chosen car.
 - 🛡 **Why choose us:** fully insured, no hidden fees, premium fleet.
 - 🧰 **Services:** wide range, 24/7 support, easy booking, free delivery.
@@ -79,7 +79,7 @@ Plain **HTML** styled with **Tailwind CSS** (CDN) and a few lines of vanilla Jav
 
 ## 💰 Prices
 
-Daily prices are shown in Uzbek so'm (UZS). They were converted from the old dollar prices at 12 800 so'm per dollar and rounded to the nearest 10 000:
+Daily prices are shown in Uzbek söm (UZS). They were converted from the old dollar prices at 12 800 söm per dollar and rounded to the nearest 10 000:
 
 | Car | Seats | Bags | Price per day |
 | --- | :---: | :---: | ---: |
